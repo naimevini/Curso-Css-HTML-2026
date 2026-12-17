@@ -1,0 +1,169 @@
+html{
+    scroll-behavior: smooth;
+}
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+@import url('https://googleapis.com');/*Importa tipos de letras do google*/
+body {
+    font-family:'Roboto',sans-serif;
+    background-color: #f4f4f9;
+    color: #333333
+}
+/*Vamos para as configuraçoes especificas de cada item em nosso html*/
+.topo {
+    background-color: #1e2e2f;
+    color: #e60e0e;
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;/*Da poder de "adesivo" para a barra grudar na tela ao rolar */
+    top: 0;/*Gruda bem no topo da tela (distancia zero)*/
+}
+.menu a {
+        color: #e63232;
+        text-decoration: none;/*Apaga o sublinhado do texto*/
+        margin-left: 20px;
+        font-weight: bold;/*Deixa as letras em negrito*/
+}
+
+/*O :hover cria um efeito da sua escolha no elemento em que o mouse passar*/
+.menu a:hover {
+    color: #00d4ff;
+}
+.container {
+    max-width: 1000px;/*Largura maxima no estilo do nosso projeto*/
+    margin:0;/*Centrqaliza a caixa bem no meio da tela */
+    padding: 20px;/*Em nosso projeto é um respiro por dentro da borda*/
+}
+.secao-loja {
+    margin-bottom: 50px;/*Deixa um espaço abaixo da cada seção*/
+    scroll-margin-top: 80px;
+}
+.secao-loja h2 {
+    margin-bottom: 20px;/*Afasta o titulo dos itens da nossa seção*/
+    border-left: 5px solid #1e1e2f;/*Desenha um risco grosso a esquerda do titulo*/
+    padding-left: 10px;/*Afasta as letras do titulo desse risco ^^^^ */
+}
+/*Vamos estilizar em grade a nossa div colocando 3x2 (coluna x linha )*/
+.grade-produto {
+    display: grid;/*Liga o modo ao inves de somente coluna do flex*/
+    grid-template-columns: 1fr 1fr 1fr;/*Divide em 3 colunas iguais*/
+    gap: 20px;/*Cria um espaço entre cada colunas linhas*/
+}
+/*Vamos estilizar agora os produtos colocando eles em cards dentro da nossa plataforma*/
+.card {
+    background-color: rgba(91, 91, 94, 0.575);
+    padding:  15px;/*Espaço interno entre a borda eo conteúdo*/
+    border-radius: 8px;/*Arredonda as quinas*/
+    text-align: center;/*Centraliza textos*/
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);/*Desenha um sombramento suave atras do card*/
+}
+.card img{
+    width: 100%;/*Faz a foto ocupar toda a largura do cartão*/
+    height: 200px;/*Trava a altura da foto em 200px*/
+    object-fit: cover;/*Recorta as sobras para a foto não ficar esticada*/
+    border-radius: 6px;
+    margin-bottom: 10px;/*DA um folego na parte de baixo da foto*/
+}
+.card h3 {
+    font-size: 1.1rem;/*Deixa a letra um pouco maior que o tamanho padrão correspondente que no caso é o h3*/
+    margin-bottom: 6px;/*Alívio na parte de baixo do texto*/
+}
+.preco {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color:#f3adad;
+    margin-bottom: 12px;
+}
+.preco-M {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color:#3b78a1;
+    margin-bottom: 12px
+}
+.precoI {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color:#0eec64;
+    margin-bottom: 12px;
+}
+.precoP {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color:#c75817;
+    margin-bottom: 12px;
+}
+.btn-comprar{
+    display: inline-block;/*Faz o link ganhar altura e largura como uma caixa*/
+    background-color: #1e1e2f;
+    color:#f3adad;
+    text-decoration:none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+    
+.btn-comprarm {
+    display: inline-block;/*Faz o link ganhar altura e largura como uma caixa*/
+    background-color: #1e1e2f;
+    color:#3b78a1;
+    text-decoration:none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+.btn-comprarI{
+    display: inline-block;/*Faz o link ganhar altura e largura como uma caixa*/
+    background-color: #1e1e2f;
+    color:#0eec64;
+    text-decoration:none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+.btn-comprarP{
+    display: inline-block;/*Faz o link ganhar altura e largura como uma caixa*/
+    background-color: #1e1e2f;
+    color:#c75817;
+    text-decoration:none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+.btn-comprar:hover {
+    background-color: #00d4ff;
+    cursor:pointer;
+}
+/*Resposividade é adaptar o grafismo do site para varios 
+tamanhos de tela sem bagunçar o conteudo da pagina */
+@media(max-width:768px) {
+    /*Vamos mudar a grade para duas colunas*/
+    .grade-produto{
+        grid-template-columns: 1fr 1fr;
+    }
+}
+@media(max-width:480px){
+/*pega nosso header e coloca em coluna */
+    .topo{
+        flex-direction: column;
+        gap:10px;
+    }
+    /*Centraliza os links <a> do menu no smartphone*/
+    .menu a{
+        margin: 0 8px;/*Tira a margem só da esquerda e coloca 8px dos dois lados*/
+    }
+    
+    /*Mudamos a grade dos produtos para apenas 1 coluna no celular*/
+    .grade-produto{
+        grid-template-columns: 1fr;
+    }
+    }
+
+@media (max-width:50px){
+
+}
+
